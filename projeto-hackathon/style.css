@@ -1,0 +1,169 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #cbabce 0%, #cfedff 50%, #f1edde 100%);
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --text-light: #5a4f5a;
+    --text-muted: #a89a9a;
+    --bg-main: linear-gradient(135deg, #f8f4f0 0%, #e8e2d9 50%, #d9d2c8 100%);
+}
+
+body {
+    min-height: 100vh;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(203, 171, 206, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(207, 237, 255, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(241, 237, 222, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 60% 60%, rgba(194, 230, 185, 0.3) 0%, transparent 50%),
+        var(--bg-main);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Título glassmorphism pastel vintage */
+h1 {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1rem 2rem;
+    color: var(--text-light);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    font-weight: 700;
+}
+
+h1::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--primary-gradient);
+    border-radius: 22px;
+    z-index: -1;
+}
+
+/* Formulário glass pastel vintage */
+#formMensagem {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#formMensagem input {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    color: var(--text-light);
+    padding: 1rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+#formMensagem input::placeholder {
+    color: var(--text-muted);
+}
+
+#formMensagem input:focus {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #cbabce;
+    box-shadow: 0 0 20px rgba(203, 171, 206, 0.4), inset 0 1px 0 rgba(255,255,255,0.8);
+    outline: none;
+    transform: scale(1.02);
+}
+
+#formMensagem button {
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    font-weight: bold;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(203, 171, 206, 0.4);
+}
+
+#formMensagem button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(203, 171, 206, 0.6);
+}
+
+/* Cards de mensagens pastel vintage */
+.card-msg {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    animation: slideIn 0.5s ease-out;
+    transition: all 0.3s ease;
+    max-width: 600px;
+    box-shadow: var(--shadow-soft);
+}
+
+.card-msg:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-msg h5 {
+    background: var(--primary-gradient);
+    color: var(--text-light);
+    padding: 1rem;
+    border-radius: 15px 15px 0 0;
+    margin: 0;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+}
+
+.card-msg small {
+    display: block;
+    padding: 0.5rem 1rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Animação entrada */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    #formMensagem {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+    
+    #formMensagem input,
+    #formMensagem button {
+        width: 100%;
+    }
+}
